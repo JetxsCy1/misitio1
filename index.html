@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Desarrollo de Aplicaciones Móviles | UPSIN</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles/estilose.css">
+</head>
+<body>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  
+  <nav class="enlaces" id="mainNav">
+    <a href="#intro" class="active">Unidad 1</a>
+    <a href="#diseno">Unidad 2</a>
+    <a href="#programacion">Unidad 3</a>
+    <a href="#publicacion">Unidad 4</a>
+  </nav>
+  
+  <header>
+    <h1>Desarrollo de Aplicaciones Móviles</h1>
+    <p>Ingeniería en Tecnología | Universidad Politécnica de Sinaloa (UPSIN)</p>
+    <p>Cuatrimestre: 4° | Programa educativo: Desarrollo de aplicaciones móviles</p>
+    <p>Propósito: Aprender a diseñar, programar y publicar aplicaciones móviles modernas.</p>
+  </header>
+  
+  <main>
+    <section id="intro">
+      <h2>Unidad 1: Introducción al desarrollo de aplicaciones móviles</h2>
+      <article>
+        <p>En esta unidad se estudian los conceptos básicos, historia y tendencias del desarrollo móvil.</p>
+        <figure>
+          <img src="images/introduccionapp.jpg" alt="Historia de los dispositivos móviles">
+          <figcaption>Historia y evolución de los dispositivos móviles.</figcaption>
+        </figure>
+      </article>
+    </section>
+    
+    <section id="diseno">
+      <h2>Unidad 2: Diseño de aplicaciones móviles</h2>
+      <article>
+        <p>Se abordan los principios de diseño, experiencia de usuario (UX) y herramientas para prototipado.</p>
+        <figure>
+          <img src="images/diseapp.jpg" alt="Diseño de interfaz móvil">
+          <figcaption>Diseños de interfaz para una app móvil.</figcaption>
+        </figure>
+      </article>
+    </section>
+    
+    <section id="programacion">
+      <h2>Unidad 3: Programación de aplicaciones móviles</h2>
+      <article>
+        <p>En esta unidad se aprende a programar apps usando lenguajes y frameworks modernos.</p>
+        <figure>
+          <img src="images/programacionmo.jpg" alt="Programación de apps móviles">
+          <figcaption>Programación de aplicaciones móviles con frameworks actuales.</figcaption>
+        </figure>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/1D5RBaTY5Os?si=zZ68JUITb0lWlIeo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </article>
+    </section>
+    
+    <section id="publicacion">
+      <h2>Unidad 4: Publicación de aplicaciones móviles</h2>
+      <article>
+        <p>Se estudian los procesos para publicar apps en tiendas como Google Play y App Store.</p>
+        <figure>
+          <img src="images/publicaionapp.jpg" alt="Publicación de apps en tiendas">
+          <figcaption>Publicación de aplicaciones móviles en tiendas oficiales.</figcaption>
+        </figure>
+      </article>
+      <aside>
+        <p><strong>Temas por unidad:</strong></p>
+        <ul>
+          <li>Conceptos básicos y tendencias</li>
+          <li>Diseño y prototipado</li>
+          <li>Programación y frameworks</li>
+          <li>Publicación y marketing</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+  
+  <footer>
+    <p>Universidad Politécnica de Sinaloa | Ingeniería en Tecnología | Cuatrimestre: 4° </p>
+    <p>Imágenes y video solo con fines educativos. &copy; 2025</p>
+  </footer>
+  
+  <script>
+    document.querySelectorAll('nav.enlaces a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('nav.enlaces a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+        const destino = document.querySelector(this.getAttribute('href'));
+        destino.scrollIntoView({ behavior: 'smooth' });
+        
+        // Cerrar menú en móvil/tablet después de hacer clic
+        if (window.innerWidth <= 900) {
+          document.getElementById('mainNav').classList.remove('active');
+        }
+      });
+    });
+
+    // Menú hamburguesa
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      document.getElementById('mainNav').classList.toggle('active');
+    });
+
+    // Cerrar menú al hacer clic fuera de él (en móvil/tablet)
+    document.addEventListener('click', function(e) {
+      const nav = document.getElementById('mainNav');
+      const toggle = document.getElementById('menuToggle');
+      
+      if (window.innerWidth <= 900 && 
+          !nav.contains(e.target) && 
+          !toggle.contains(e.target) && 
+          nav.classList.contains('active')) {
+        nav.classList.remove('active');
+      }
+    });
+
+    // Detectar cambios de tamaño de ventana
+    window.addEventListener('resize', function() {
+      const nav = document.getElementById('mainNav');
+      
+      // Si la ventana es mayor a 900px, asegurarse de que el menú esté visible
+      if (window.innerWidth > 900) {
+        nav.classList.remove('active');
+      }
+    });
+
+    // Actualizar navegación activa al hacer scroll
+    window.addEventListener('scroll', function() {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('nav.enlaces a');
+      
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetLeft;
+        const sectionWidth = section.clientWidth;
+        
+        if (window.scrollX >= sectionTop - sectionWidth / 3) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').substring(1) === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Inicializar - asegurar que el menú esté correcto al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.innerWidth > 900) {
+        document.getElementById('mainNav').classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
